@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Lab2.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:PetProfileApp.ViewModels"
+    BackgroundColor="White">
+
+    <ContentPage.BindingContext>
+        <vm:PetViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowSpacing="0" ColumnSpacing="0">
+        <!-- Top status bar color strip -->
+        <Grid RowDefinitions="0, Auto, *" BackgroundColor="Transparent">
+            <BoxView Grid.Row="0" Color="#4B0082" />
+            <!-- purple top bar -->
+
+            <!-- App Title -->
+            <StackLayout Grid.Row="1" Padding="12" BackgroundColor="#ffffff">
+                <Label Text="MOHAMMAD MAHYAN | BCS23090046"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       FontAttributes="Bold"
+                       FontSize="16"
+                       TextColor="Black"/>
+            </StackLayout>
+
+            <!-- Main scrollable content -->
+            <ScrollView Grid.Row="2">
+                <Grid RowSpacing="20" Padding="12">
+                    <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*">
+                        <!-- Hero image area -->
+                        <Frame HasShadow="False"
+                               Padding="0"
+                               CornerRadius="4"
+                               IsClippedToBounds="True"
+                               BackgroundColor="Transparent">
+                            <Image Source="{Binding Pet.PetImage}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="230"/>
+                        </Frame>
+
+                        <!-- The floating info card (use absolute layout or negative margin) -->
+                        <!-- The floating info card (use absolute layout or negative margin) -->
+                        <!-- move up to overlap image -->
+                        <Frame Grid.Row="1"
+                                Margin="10,-50,10,0"
+                                BackgroundColor="#F4BF2E"
+                                CornerRadius="20"
+                                HasShadow="False"
+                                Padding="18">
+                            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto">
+                                <!-- Name + icon -->
+                                <StackLayout Orientation="Horizontal" VerticalOptions="Center">
+                                    <Label Text="{Binding Pet.Name}" FontAttributes="Bold" FontSize="20" TextColor="#222222"/>
+                                    <Image Source="male_symbol.png" HeightRequest="18" WidthRequest="18" Margin="8,0,0,0" />
+                                </StackLayout>
+
+                                <!-- Age and breed -->
+                                <Label Grid.Row="1" Text="{Binding Pet.Breed}" TextColor="#666666" FontSize="15"/>
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Pet.AgeText}" HorizontalOptions="End" TextColor="#666666"/>
+
+                                <!-- Address row -->
+                                <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Pet.Address}" FontSize="15" TextColor="#555555" />
+                            </Grid>
+                        </Frame>
+
+
+                        <!-- Owner and description area -->
+                        <StackLayout Grid.Row="2" Spacing="34" Padding="10,25,0,40">
+                            <Grid ColumnDefinitions="60, *" VerticalOptions="Center">
+                                <Frame WidthRequest="52" HeightRequest="52" CornerRadius="26" IsClippedToBounds="True" Padding="0" HasShadow="False" BackgroundColor="Transparent">
+                                    <Image Source="{Binding Pet.OwnerImage}" Aspect="AspectFill"/>
+                                </Frame>
+
+                                <StackLayout Grid.Column="1" Padding="10,0,0,0">
+                                    <Label Text="{Binding Pet.OwnerName}" FontAttributes="Bold"/>
+                                    <Label Text="Owner" FontSize="12" TextColor="#777777"/>
+                                </StackLayout>
+                            </Grid>
+
+                            <Label Text="{Binding Pet.Description}" LineBreakMode="WordWrap" TextColor="#666666" />
+
+                            <!-- Bottom row: heart icon + adoption button -->
+                            <Grid ColumnDefinitions="Auto, *" Padding="5" HorizontalOptions="Center">
+                      
+
+                                <Button Grid.Column="0"
+                                        Text="Adoption"
+                                        CornerRadius="24"
+                                        Margin="20,0,20,0"
+                                        HeightRequest="48"
+                                        Command="{Binding AdoptCommand}"
+                                        BackgroundColor="#F4BF2E"
+                                        TextColor="White"
+                                        HorizontalOptions="End"
+                                        WidthRequest="280"/>
+
+                                <Frame Grid.Column="1" WidthRequest="52" HeightRequest="52" CornerRadius="26" HasShadow="False" BackgroundColor="Transparent" BorderColor="#e0e0e0">
+                                    <Image Source="heart_outline.png" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="24" HeightRequest="24"/>
+                                </Frame>
+                            </Grid>
+                        </StackLayout>
+                    </Grid>
+                </Grid>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>
